@@ -1,0 +1,203 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant short (@media (max-height: 500px));
+
+@theme inline {
+  --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: oklch(0.55 0.2 27);
+  --color-destructive-foreground: var(--background);
+  --color-border: var(--rule);
+  --color-input: var(--rule);
+  --color-ring: var(--foreground);
+}
+
+:root {
+  --radius: 0;
+  --background: oklch(0.985 0.003 80);   /* warm paper */
+  --foreground: oklch(0.14 0.005 80);    /* near black ink */
+  --paper: oklch(0.985 0.003 80);
+  --ink: oklch(0.14 0.005 80);
+  --muted: oklch(0.94 0.004 80);
+  --muted-foreground: oklch(0.45 0.005 80);
+  --rule: oklch(0.85 0.004 80);
+  --accent: oklch(0.94 0.004 80);
+  --accent-foreground: oklch(0.14 0.005 80);
+}
+
+.dark {
+  --background: oklch(0.12 0.004 80);
+  --foreground: oklch(0.97 0.003 80);
+  --paper: oklch(0.12 0.004 80);
+  --ink: oklch(0.97 0.003 80);
+  --muted: oklch(0.18 0.004 80);
+  --muted-foreground: oklch(0.65 0.005 80);
+  --rule: oklch(0.25 0.004 80);
+  --accent: oklch(0.18 0.004 80);
+  --accent-foreground: oklch(0.97 0.003 80);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+@utility text-display-hero {
+  font-size: clamp(2.25rem, 6vw + 0.5rem, 6.2rem);
+  line-height: 0.92;
+  max-width: 100%;
+  overflow-wrap: break-word;
+
+  @variant short {
+    font-size: clamp(1.75rem, 4.5vw + 0.25rem, 2.75rem);
+  }
+}
+
+@utility text-display-page {
+  font-size: clamp(2.5rem, 5vw + 1rem, 7rem);
+  line-height: 0.92;
+  max-width: 100%;
+  overflow-wrap: break-word;
+
+  @variant short {
+    font-size: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+  }
+}
+
+@utility text-display-page-sm {
+  font-size: clamp(2.25rem, 4vw + 1rem, 5.75rem);
+  line-height: 0.92;
+  max-width: 100%;
+  overflow-wrap: break-word;
+
+  @variant short {
+    font-size: clamp(1.875rem, 3.5vw + 0.5rem, 3rem);
+  }
+}
+
+@utility text-display-word {
+  font-size: clamp(2.75rem, 12vw, 8rem);
+  line-height: 0.9;
+  max-width: 100%;
+
+  @variant short {
+    font-size: clamp(2rem, 7vw, 4rem);
+  }
+}
+
+@utility text-display-section {
+  font-size: clamp(2.25rem, 4vw + 0.75rem, 5rem);
+  line-height: 1.02;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+@utility text-display-section-lg {
+  font-size: clamp(2.5rem, 5vw + 0.5rem, 6rem);
+  line-height: 0.95;
+  max-width: 100%;
+  overflow-wrap: break-word;
+
+  @variant short {
+    font-size: clamp(2rem, 4vw + 0.25rem, 3.5rem);
+  }
+}
+
+@utility text-display-card {
+  font-size: clamp(1.75rem, 3vw + 0.5rem, 3rem);
+  line-height: 1.05;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+@utility text-display-logo-mark {
+  font-size: clamp(1.125rem, 1.5vw + 0.75rem, 1.5rem);
+
+  @variant short {
+    font-size: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+  }
+}
+
+@utility text-display-logo-name {
+  font-size: clamp(0.5625rem, 1.2vw + 0.35rem, 0.6875rem);
+
+  @variant short {
+    font-size: clamp(0.5rem, 1vw + 0.25rem, 0.625rem);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility rule-top {
+  border-top: 1px solid var(--color-rule);
+}
+
+@keyframes slow-zoom {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.06); }
+}
+@utility animate-slow-zoom {
+  animation: slow-zoom 18s ease-out forwards;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
