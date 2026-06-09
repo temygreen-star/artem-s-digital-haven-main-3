@@ -62,10 +62,10 @@ export const clinicalNotes = [
 ];
 
 export const journalCategories = [
-  { name: "Surgery", count: 38 },
-  { name: "Medicine", count: 52 },
-  { name: "Decision Making", count: 24 },
-  { name: "Human Nature", count: 19 },
-  { name: "Research", count: 31 },
-  { name: "Notes", count: 67 },
+  { name: "Хирургия", count: 38 },
+  { name: "Медицина", count: 52 },
+  { name: "Принятие решений", count: 24 },
+  { name: "Человеческая природа", count: 19 },
+  { name: "Исследования", count: 31 },
+  { name: "Заметки", count: 67 },
 ];

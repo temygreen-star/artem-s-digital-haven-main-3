@@ -39,7 +39,7 @@ export function SiteNav() {
             А.С.
           </span>
           <span className="text-display-logo-name uppercase tracking-[0.2em] text-muted-foreground">
-            Artem Sviridenko
+            Артем Свириденко
           </span>
         </Link>
 

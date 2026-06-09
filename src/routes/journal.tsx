@@ -17,14 +17,14 @@ export const Route = createFileRoute("/journal")({
 });
 
 const entries = [
-  { cat: "Decision Making", title: "Эвристика «спросить, а не предположить»", date: "06.06.2026" },
-  { cat: "Surgery", title: "Ритм бригады в долгой операции", date: "02.06.2026" },
-  { cat: "Notes", title: "Чему меня научил утренний обход", date: "29.05.2026" },
-  { cat: "Human Nature", title: "О том, как пациенты слышат плохие новости", date: "21.05.2026" },
-  { cat: "Research", title: "Заметки к статье Tversky & Kahneman, 1974", date: "14.05.2026" },
-  { cat: "Medicine", title: "Маленькие решения, большие исходы", date: "08.05.2026" },
-  { cat: "Surgery", title: "Шов, который держит дольше, чем нужно", date: "01.05.2026" },
-  { cat: "Notes", title: "Что я перестал делать за последние пять лет", date: "24.04.2026" },
+  { cat: "Принятие решений", title: "Эвристика «спросить, а не предположить»", date: "06.06.2026" },
+  { cat: "Хирургия", title: "Ритм бригады в долгой операции", date: "02.06.2026" },
+  { cat: "Заметки", title: "Чему меня научил утренний обход", date: "29.05.2026" },
+  { cat: "Человеческая природа", title: "О том, как пациенты слышат плохие новости", date: "21.05.2026" },
+  { cat: "Исследования", title: "Заметки к статье Tversky & Kahneman, 1974", date: "14.05.2026" },
+  { cat: "Медицина", title: "Маленькие решения, большие исходы", date: "08.05.2026" },
+  { cat: "Хирургия", title: "Шов, который держит дольше, чем нужно", date: "01.05.2026" },
+  { cat: "Заметки", title: "Что я перестал делать за последние пять лет", date: "24.04.2026" },
 ];
 
 function JournalPage() {
@@ -56,7 +56,9 @@ function JournalPage() {
               <ul className="space-y-3">
                 {journalCategories.map((c) => (
                   <li key={c.name} className="flex items-baseline justify-between gap-4 border-b border-rule pb-2">
-                    <span className="font-display text-2xl">{c.name}</span>
+                    <span className="font-display text-2xl leading-tight landscape:max-lg:text-[1.05rem]">
+  {c.name}
+</span>
                     <span className="font-mono text-xs text-muted-foreground">
                       {String(c.count).padStart(3, "0")}
                     </span>
@@ -80,9 +82,9 @@ function JournalPage() {
                     <span className="col-span-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground md:col-span-2">
                       {e.date}
                     </span>
-                    <span className="col-span-3 text-[11px] uppercase tracking-widest text-muted-foreground md:col-span-2">
-                      {e.cat}
-                    </span>
+                    <span className="col-span-3 text-[11px] uppercase tracking-widest text-muted-foreground md:col-span-2 landscape:max-lg:text-[8px] landscape:max-lg:leading-tight">
+  {e.cat}
+</span>
                     <span className="col-span-12 font-display text-2xl leading-snug transition-transform group-hover:translate-x-2 md:col-span-7 md:text-3xl">
                       {e.title}
                     </span>

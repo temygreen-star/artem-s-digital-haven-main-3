@@ -40,15 +40,15 @@ function Home() {
             initial={{ scale: 1.08, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-0 h-full w-full object-cover object-[70%_center] short:w-[38%] short:opacity-40 landscape:max-lg:w-[42%] landscape:max-lg:opacity-50 md:w-[55%] md:object-center md:[object-position:92%_30%]"
+            className="absolute right-0 top-0 md:h-[105%] w-full object-cover object-[70%_] short:w-[38%] short:opacity-40 landscape:max-lg:scale-125 landscape:max-lg:opacity-50 md:w-[55%] md:object-center md:[object-position:92%_30%] portrait:translate-x-[26%] md:translate-y-0 portrait:-translate-y-25"
             width={1280}
             height={1600}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/85 to-transparent landscape:max-lg:via-paper/92 short:via-paper/95 md:via-paper/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/65 to-transparent landscape:max-lg:via-paper/92 short:via-paper/95 md:via-paper/50" />
           <div className="absolute inset-0 bg-gradient-to-t from-paper/60 via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-6 pb-16 pt-32 max-md:justify-between md:px-12 md:pb-10 md:pt-20 lg:pt-30">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-6 pb-16 pt-32 max-md:justify-between md:px-12 md:pb-10 md:pt-20 lg:pt-30 portrait:translate-y-13">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -75,7 +75,7 @@ function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.0, duration: 0.9 }}
-              className="mt-10 max-w-xl text-base leading-relaxed text-foreground/75 md:text-lg"
+              className="mt-10 max-w-xl landscape:max-lg:max-w-sm text-base leading-relaxed text-foreground/75 md:text-lg"
             >
               <span className="font-medium text-foreground">Хирург. Автор.</span><br />
               Здесь я публикую статьи, клинические наблюдения, размышления о&nbsp;медицине, людях и&nbsp;устройстве мира.
@@ -193,7 +193,7 @@ function Home() {
         <div className="mx-auto max-w-[1400px] px-6 py-32 md:px-12 md:py-44">
           <div className="grid gap-12 md:grid-cols-12">
             <motion.div {...fadeUp} className="md:col-span-4">
-              <h2 className="font-display text-5xl leading-none md:text-6xl">
+              <h2 className="font-display text-5xl landscape:max-lg:text-4xl leading-none md:text-6xl">
                 Клинические<br />наблюдения
               </h2>
               <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
@@ -241,7 +241,7 @@ function Home() {
         <div className="mx-auto max-w-[1400px] px-6 py-32 md:px-12 md:py-44">
           <motion.div {...fadeUp} className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-5">
-              <h2 className="font-display text-6xl leading-[0.95] md:text-8xl">Журнал</h2>
+              <h2 className="font-display text-6xl landscape:max-lg:text-7xl leading-[0.95] md:text-8xl">Журнал</h2>
               <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-background/70">
                 Растущая личная база знаний — заметки, выписки, размышления,
                 незавершённые идеи. Архив мышления вслух.
@@ -377,12 +377,18 @@ function Home() {
                       href={c.href}
                       target={isExternalHref(c.href) ? "_blank" : undefined}
                       rel={isExternalHref(c.href) ? "noreferrer" : undefined}
-                      className="group flex items-center justify-between gap-4 py-8 transition-colors hover:text-foreground"
+                      className="group grid grid-cols-[140px_1fr_32px] items-center gap-6 py-8"
                     >
                       <span className="eyebrow shrink-0">{c.label}</span>
-                      <span className="font-display min-w-0 text-right text-[length:clamp(0.875rem,3vw,1.875rem)] leading-snug transition-transform group-hover:-translate-x-2">
-                        {c.value}
-                      </span>
+                      <span
+  className={`font-display min-w-0 text-right leading-snug transition-transform group-hover:-translate-x-2 ${
+    c.label === "ПроДокторов"
+      ? "text-[0.8rem] md:text-2xl"
+      : "text-[length:clamp(0.875rem,3vw,1.875rem)]"
+  }`}
+>
+  {c.value}
+</span>
                       <span className="text-xl text-muted-foreground transition-transform group-hover:translate-x-2">→</span>
                     </a>
                   </li>

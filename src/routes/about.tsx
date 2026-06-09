@@ -21,8 +21,19 @@ function AboutPage() {
   return (
     <div className="overflow-x-clip bg-paper text-ink">
       <SiteNav />
-
-      <header className="pt-40 md:pt-48">
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 1.2, duration: 1 }}
+  className="absolute bottom-10 left-6 md:left-12 flex items-end gap-3 text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
+>
+  <span className="block h-8 w-px bg-foreground/30" />
+  <span>
+    Прокрутите<br />
+    ниже
+  </span>
+</motion.div>
+      <header className="relative pt-40 md:pt-48">
         <div className="mx-auto max-w-[1400px] px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -34,6 +45,10 @@ function AboutPage() {
               <h1 className="font-display text-display-page-sm">
                 Об<br /><em className="italic text-muted-foreground">авторе</em>
               </h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+  Кандидат медицинских наук. Доцент.<br />
+  Челюстно-лицевой хирург.
+</p>
             </div>
             <div className="min-w-0 md:col-span-5">
               <motion.img
@@ -42,7 +57,7 @@ function AboutPage() {
                 initial={{ opacity: 0, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                className="aspect-[4/5] w-full object-cover grayscale"
+                className="aspect-[4/5] w-full scale-110 -translate-y-6 object-cover grayscale md:scale-115 md:-translate-y-15"
                 loading="lazy"
                 width={1080}
                 height={1350}
